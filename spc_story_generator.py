@@ -27,6 +27,7 @@ in-browser), and its risk labels are probabilistic (15/30/40%/MDT) rather
 than the ENH/MDT/HIGH categorical scheme this script's trigger is built on.
 """
 import io
+import json
 import os
 import sys
 import zipfile
@@ -94,6 +95,11 @@ DAY_CONFIGS = (
 # GitHub. See clear_output_dir() for why there's no keep-N/rotation logic:
 # the site only ever shows the single latest run, no archive.
 OUTPUT_DIR = os.environ.get("SPC_STORY_OUTPUT_DIR", os.path.expanduser("~/spc-outlook-site/stories"))
+
+# Small summary of each day's top risk, written on EVERY run (trigger or not).
+# The workflow publishes it to the `stories` branch so other tools (e.g. a
+# phone widget) can read it without reaching SPC. Public SPC data only.
+OUTLOOK_JSON = os.environ.get("SPC_OUTLOOK_JSON", os.path.expanduser("~/spc-outlook-site/outlook.json"))
 
 NTFY_TOPIC = os.environ.get("SPC_NTFY_TOPIC")  # optional: push notification via ntfy.sh
 SITE_URL = os.environ.get("SPC_STORY_SITE_URL")  # optional: Cloudflare Tunnel URL, appended to notifications
@@ -695,6 +701,31 @@ def check_day(day_cfg):
     return top, top_label, sig_tornado, triggered
 
 
+def outlook_entry(top, sig_tornado):
+    """One day's summary for outlook.json. Every field but `sigtorn` can be
+    None (e.g. SPC returned no features at all)."""
+    props = top["properties"] if top else {}
+    return {
+        "label": props.get("LABEL"),
+        "name": props.get("LABEL2"),
+        "dn": props.get("DN", 0),
+        "fill": props.get("fill"),
+        "issued": props.get("ISSUE_ISO"),
+        "valid": props.get("VALID_ISO"),
+        "expire": props.get("EXPIRE_ISO"),
+        "sigtorn": sig_tornado,
+    }
+
+
+def write_outlook_json(path, days, now):
+    """Atomic write, so a reader never sees a half-written file."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump({"checked": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "days": days}, f, indent=1)
+    os.replace(tmp, path)
+
+
 def build_day_slides(day_cfg, top):
     """Builds this day's hero map slide plus (if this day publishes
     per-hazard probability layers and any have area today) its hazards
@@ -741,10 +772,12 @@ def main():
     now = datetime.datetime.utcnow()
     slides = []
     summaries = []
+    outlook = {}
 
     for day_cfg in DAY_CONFIGS:
         day = day_cfg["day"]
         top, top_label, sig_tornado, triggered = check_day(day_cfg)
+        outlook[str(day)] = outlook_entry(top, sig_tornado)
 
         if not triggered:
             summaries.append(f"Day {day} '{top_label or 'none'}' -- below Enhanced, no hatched tornado risk.")
@@ -758,6 +791,8 @@ def main():
         if top_label not in TRIGGER_LABELS and sig_tornado:
             reason = f"{risk_display} (hatched significant tornado risk)"
         summaries.append(f"Day {day}: {reason}.")
+
+    write_outlook_json(OUTLOOK_JSON, outlook, now)
 
     if not slides:
         print(" ".join(summaries))  # quiet run: log only, no notification

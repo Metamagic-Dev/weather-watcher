@@ -2,10 +2,12 @@ name: SPC Outlook Story Generator
 
 on:
   schedule:
-    # ~30-40 min after each SPC Day 1 Outlook issuance (0600z, 1300z, 1630z, 2000z, 0100z UTC)
+    # ~30-40 min after each SPC Day 1 Outlook issuance (0600z, 1300z, 1630z, 2000z, 0100z UTC),
+    # plus one after the Day 2 update (~1730z)
     - cron: "35 6 * * *"
     - cron: "35 13 * * *"
     - cron: "50 16 * * *"
+    - cron: "50 17 * * *" # ~20 min after the Day 2 update (~1730z)
     - cron: "35 20 * * *"
     - cron: "35 1 * * *"
   workflow_dispatch: {} # lets you trigger it manually to test
@@ -41,6 +43,7 @@ jobs:
         env:
           SPC_NTFY_TOPIC: ${{ secrets.SPC_NTFY_TOPIC }}
           SPC_STORY_SITE_URL: ${{ vars.SPC_STORY_SITE_URL }}
+          SPC_OUTLOOK_JSON: ${{ runner.temp }}/outlook.json
         run: python3 spc_story_generator.py
 
       # main requires PRs + review, so the bot can't push here -- and this
@@ -64,9 +67,14 @@ jobs:
 
           cd stories-branch
           date -u +"%Y-%m-%dT%H:%M:%SZ last run" > heartbeat.txt
+          # Public SPC risk summary (no images), read by the phone widget.
+          if [ -f "$RUNNER_TEMP/outlook.json" ]; then
+            cp "$RUNNER_TEMP/outlook.json" outlook.json
+          fi
           git config user.name "spc-outlook-bot"
           git config user.email "spc-outlook-bot@users.noreply.github.com"
           git add heartbeat.txt
+          if [ -f outlook.json ]; then git add outlook.json; fi
           if git diff --cached --quiet; then
             echo "Heartbeat unchanged -- nothing to commit."
           else
