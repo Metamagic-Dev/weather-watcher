@@ -211,6 +211,15 @@ both places. Since the download page and the images themselves are marked
 `no-store`, refreshing the browser after a new run always shows the latest
 set immediately.
 
+### outlook.json (read by the phone widget)
+
+Every run, trigger or not, writes `outlook.json` (SPC's public top risk per
+day: `label`, `name`, `dn`, `fill`, `issued`/`valid`/`expire`, `sigtorn`, plus
+a `checked` time) and the heartbeat step commits it to the `stories` branch
+next to `heartbeat.txt`. No images are pushed. Readable at
+`https://raw.githubusercontent.com/Metamagic-Dev/weather-watcher/stories/outlook.json`.
+`SPC_OUTLOOK_JSON` overrides where the generator writes it.
+
 ### Scheduling via GitHub Actions
 
 `.github/workflows/spc-outlook-story.yml` runs on your self-hosted runner
