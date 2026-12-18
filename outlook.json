@@ -1,0 +1,35 @@
+{
+ "checked": "2026-12-18T20:50:14Z",
+ "days": {
+  "1": {
+   "label": "TSTM",
+   "name": "General Thunderstorms Risk",
+   "dn": 2,
+   "fill": "#C1E9C1",
+   "issued": "2026-12-18T19:17:00+00:00",
+   "valid": "2026-12-18T16:30:00+00:00",
+   "expire": "2026-12-19T12:00:00+00:00",
+   "sigtorn": false
+  },
+  "2": {
+   "label": "No Thunderstorms Forecast",
+   "name": "",
+   "dn": 0,
+   "fill": "",
+   "issued": "2026-12-18T17:24:00+00:00",
+   "valid": "2026-12-19T12:00:00+00:00",
+   "expire": "2026-12-20T12:00:00+00:00",
+   "sigtorn": false
+  },
+  "3": {
+   "label": "TSTM",
+   "name": "General Thunderstorms Risk",
+   "dn": 2,
+   "fill": "#C1E9C1",
+   "issued": "2026-12-18T19:16:00+00:00",
+   "valid": "2026-12-20T12:00:00+00:00",
+   "expire": "2026-12-21T12:00:00+00:00",
+   "sigtorn": false
+  }
+ }
+}
