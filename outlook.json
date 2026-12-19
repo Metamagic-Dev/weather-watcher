@@ -1,13 +1,13 @@
 {
- "checked": "2026-12-19T12:41:24Z",
+ "checked": "2026-12-19T17:49:08Z",
  "days": {
   "1": {
    "label": "TSTM",
    "name": "General Thunderstorms Risk",
    "dn": 2,
    "fill": "#C1E9C1",
-   "issued": "2026-12-19T12:30:00+00:00",
-   "valid": "2026-12-19T13:00:00+00:00",
+   "issued": "2026-12-19T16:13:00+00:00",
+   "valid": "2026-12-19T16:30:00+00:00",
    "expire": "2026-12-20T12:00:00+00:00",
    "sigtorn": false
   },
@@ -16,7 +16,7 @@
    "name": "General Thunderstorms Risk",
    "dn": 2,
    "fill": "#C1E9C1",
-   "issued": "2026-12-19T05:45:00+00:00",
+   "issued": "2026-12-19T17:13:00+00:00",
    "valid": "2026-12-20T12:00:00+00:00",
    "expire": "2026-12-21T12:00:00+00:00",
    "sigtorn": false
