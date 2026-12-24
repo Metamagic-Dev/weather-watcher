@@ -1,24 +1,24 @@
 {
- "checked": "2026-12-24T00:40:54Z",
+ "checked": "2026-12-24T07:48:37Z",
  "days": {
   "1": {
-   "label": "SLGT",
-   "name": "Slight Risk",
-   "dn": 4,
-   "fill": "#FFE066",
-   "issued": "2026-12-23T20:03:00+00:00",
-   "valid": "2026-12-23T20:00:00+00:00",
-   "expire": "2026-12-24T12:00:00+00:00",
-   "sigtorn": false
-  },
-  "2": {
    "label": "MRGL",
    "name": "Marginal Risk",
    "dn": 3,
    "fill": "#66A366",
-   "issued": "2026-12-23T16:32:00+00:00",
+   "issued": "2026-12-24T06:01:00+00:00",
    "valid": "2026-12-24T12:00:00+00:00",
    "expire": "2026-12-25T12:00:00+00:00",
+   "sigtorn": false
+  },
+  "2": {
+   "label": "TSTM",
+   "name": "General Thunderstorms Risk",
+   "dn": 2,
+   "fill": "#C1E9C1",
+   "issued": "2026-12-24T05:43:00+00:00",
+   "valid": "2026-12-25T12:00:00+00:00",
+   "expire": "2026-12-26T12:00:00+00:00",
    "sigtorn": false
   },
   "3": {
